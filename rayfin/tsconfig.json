@@ -6,6 +6,10 @@
         "declaration": true,
         "composite": true,
         "noEmit": false,
+        // The root tsconfig.json sets `allowImportingTsExtensions: true` for
+        // the app build (which has `noEmit: true`). This config emits, so we
+        // must turn it off to avoid TS5096.
+        "allowImportingTsExtensions": false,
         "module": "nodenext",
         "moduleResolution": "nodenext"
     },
