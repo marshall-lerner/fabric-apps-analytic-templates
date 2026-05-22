@@ -12,20 +12,21 @@ let _client: RayfinClient | undefined;
 /**
  * Returns the singleton RayfinClient.
  *
- * Lazily constructs the client from `VITE_RAYFIN_BASE_URL` and
- * `VITE_RAYFIN_PUBLISHABLE_KEY`. Throws if either is missing — callers
- * (e.g. the AuthProvider) should catch and surface as a user-visible
- * error rather than crashing during render.
+ * Lazily constructs the client from `VITE_RAYFIN_API_URL` and
+ * `VITE_RAYFIN_PUBLISHABLE_KEY` (both written into `.env.local` /
+ * `.env.fabric` by `npx rayfin up`). Throws if either is missing —
+ * callers (e.g. the AuthProvider) should catch and surface as a
+ * user-visible error rather than crashing during render.
  */
 export function getRayfinClient(): RayfinClient {
     if (_client) return _client;
 
-    const baseUrl = import.meta.env.VITE_RAYFIN_BASE_URL;
+    const baseUrl = import.meta.env.VITE_RAYFIN_API_URL;
     const publishableKey = import.meta.env.VITE_RAYFIN_PUBLISHABLE_KEY;
 
     if (!baseUrl || !publishableKey) {
         throw new Error(
-            "RayfinClient requires VITE_RAYFIN_BASE_URL and VITE_RAYFIN_PUBLISHABLE_KEY to be set.",
+            "RayfinClient requires VITE_RAYFIN_API_URL and VITE_RAYFIN_PUBLISHABLE_KEY to be set.",
         );
     }
 

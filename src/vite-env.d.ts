@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Rayfin API base URL (e.g. http://localhost:5168). */
-  readonly VITE_RAYFIN_BASE_URL?: string;
+  /** Rayfin API base URL (e.g. http://localhost:5168). Written by `npx rayfin up`. */
+  readonly VITE_RAYFIN_API_URL?: string;
   /** Rayfin publishable key (pk-...). */
   readonly VITE_RAYFIN_PUBLISHABLE_KEY?: string;
   /** Fabric workspace ID — maps to FabricAuthOptions.workspaceId. */
