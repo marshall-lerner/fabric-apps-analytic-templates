@@ -10,8 +10,6 @@ services:
             - http://localhost:5173
     data:
         enabled: false
-    storage:
-        enabled: false
     staticHosting:
         enabled: true
         folder: dist
